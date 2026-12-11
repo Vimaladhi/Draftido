@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brieflane – Workspace</title>
+<meta name="claude:search" content="A demo legal AI workspace called Brieflane with a log in and sign up screen, a dashboard of task cards (drafting, research, translate, chat with PDF, review, memo, arguments) and a case tracker panel. Data is stored in the browser only.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600&family=DM+Sans:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7fb;--surface:#fff;--ink:#14213a;--muted:#5a6579;--line:#dde2ee;--accent:#3a4bd1;--accent-ink:#fff;--soft:#e8ebfb;--bad:#b4443a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1424;--surface:#161e33;--ink:#eef1fa;--muted:#9aa5bf;--line:#27314d;--accent:#8392ff;--accent-ink:#0e1424;--soft:#1d2744;--bad:#e8837a}}
+:root[data-theme="dark"]{--bg:#0e1424;--surface:#161e33;--ink:#eef1fa;--muted:#9aa5bf;--line:#27314d;--accent:#8392ff;--accent-ink:#0e1424;--soft:#1d2744;--bad:#e8837a}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "DM Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;margin:0 0 .4em;line-height:1.2}
+p{margin:0 0 .8em;color:var(--muted)}
+button,input,textarea,select{font:inherit;color:inherit}
+.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:8px;padding:11px 18px;font-weight:600;cursor:pointer;width:100%}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.sm{width:auto;padding:8px 14px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input,textarea,select{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:4px 0 12px}
+label{font-weight:500;font-size:.9rem}
+.err{color:var(--bad);min-height:1.3em;font-size:.9rem}
+#loginView{min-height:100vh;display:grid;place-items:center;padding:20px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:30px;width:100%;max-width:400px}
+.tabs{display:flex;gap:6px;background:var(--soft);padding:4px;border-radius:10px;margin-bottom:20px}
+.tabs button{flex:1;border:0;background:transparent;padding:8px;border-radius:7px;cursor:pointer;font-weight:600;color:var(--muted)}
+.tabs button[aria-selected="true"]{background:var(--surface);color:var(--ink)}
+.shell{display:grid;grid-template-columns:240px 1fr 300px;min-height:100vh}
+@media(max-width:1100px){.shell{grid-template-columns:200px 1fr}.side-r{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:700px){.shell{grid-template-columns:1fr}.side-l{border-right:0;border-bottom:1px solid var(--line)}}
+.side-l,.side-r{background:var(--surface);padding:16px}
+.side-l{border-right:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.side-r{border-left:1px solid var(--line)}
+.logo{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:1.25rem;margin-bottom:10px}
+.nav{display:block;width:100%;text-align:left;background:none;border:0;padding:9px 10px;border-radius:8px;cursor:pointer;font-weight:500}
+.nav:hover{background:var(--soft)}
+.sess{max-height:220px;overflow:auto}
+.sess .nav{font-weight:400;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.invite{margin-top:auto;background:var(--soft);border-radius:10px;padding:12px;font-size:.88rem}
+main{padding:24px;min-width:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.task{position:relative;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;cursor:pointer;min-height:130px}
+.task:hover{border-color:var(--accent)}
+.task b{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.task p{font-size:.88rem;margin:0}
+.ic{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:var(--soft);color:var(--accent);font-size:1rem;flex:none}
+.new{position:absolute;top:10px;right:10px;background:#e8731a;color:#fff;font-size:.65rem;font-weight:700;padding:2px 7px;border-radius:99px}
+.case{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.case small{color:var(--muted);display:block}
+.perk{padding:8px 0;border-top:1px solid var(--line)}.perk b{display:block}.perk small{color:var(--muted)}
+.out{background:var(--soft);border-radius:10px;padding:16px;margin-top:16px}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);width:min(400px,92vw);padding:24px}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}
+.ta{font-family:"Noto Sans Tamil","Latha","Nirmala UI",system-ui,sans-serif;line-height:1.9;color:var(--ink)!important}
+.pg{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px}.pg h3{font-size:1rem}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+@media print{body *{visibility:hidden}#trOut,#trOut *{visibility:visible}#trOut{position:absolute;left:0;top:0;width:100%}.pg{border:0}}
+</style>
+</head>
+<body>
+
+<div id="loginView" hidden>
+  <div class="box">
+    <div class="logo">Brieflane</div>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="tIn" aria-selected="true">Log in</button>
+      <button type="button" role="tab" id="tUp" aria-selected="false">Sign up</button>
+    </div>
+    <form id="authForm" novalidate>
+      <div id="nameRow" hidden><label for="fName">Full name</label><input id="fName" autocomplete="name"></div>
+      <label for="fEmail">Email</label><input id="fEmail" type="email" autocomplete="email">
+      <label for="fPass">Password</label><input id="fPass" type="password" autocomplete="current-password">
+      <div class="err" id="err" role="alert"></div>
+      <button class="btn" id="authBtn" type="submit">Log in</button>
+    </form>
+    <p style="margin-top:14px;font-size:.82rem">Demo login: accounts are stored in this browser only. Connect a real backend before going live.</p>
+  </div>
+</div>
+
+<div id="appView" class="shell" hidden>
+  <aside class="side-l">
+    <div class="logo">Brieflane</div>
+    <button class="nav" id="navHome">Home</button>
+    <button class="nav" id="navNew">New session</button>
+    <input id="search" type="search" placeholder="Search sessions" aria-label="Search sessions">
+    <strong style="font-size:.85rem">Recent sessions</strong>
+    <div class="sess" id="sessList"></div>
+    <div class="invite">Invite a colleague<br><button class="btn ghost sm" id="copyLink" style="margin-top:8px">Copy link</button></div>
+    <button class="nav" id="logout">Sign out</button>
+  </aside>
+
+  <main>
+    <div class="top"><h2 id="hello" style="margin:0">Start a task</h2></div>
+    <div id="home"><div class="cards" id="cards"></div></div>
+    <div id="work" hidden>
+      <button class="btn ghost sm" id="back">Back</button>
+      <h2 id="wTitle" style="margin-top:14px"></h2><p id="wDesc"></p>
+      <label for="wText">Describe what you need</label><textarea id="wText" rows="6"></textarea>
+      <div id="fileRow"><label for="wFile">Upload a file</label><input id="wFile" type="file" accept=".pdf,.doc,.docx"></div>
+      <button class="btn sm" id="run">Run</button>
+      <div class="out" id="out" hidden></div>
+    </div>
+  <div id="trWork" hidden>
+      <button class="btn ghost sm" id="trBack">Back</button>
+      <h2 style="margin-top:14px">Translate PDF: English to Tamil</h2>
+      <p>Upload a PDF with selectable text. Each page is translated and shown below. Layout and images are not kept.</p>
+      <div class="out" style="margin:0 0 14px">Text from your PDF is sent to the free MyMemory translation service. Don’t upload confidential or privileged documents.</div>
+      <label for="trFile">PDF file</label><input id="trFile" type="file" accept="application/pdf,.pdf">
+      <label for="trMax">Pages to translate (starting from page 1)</label><input id="trMax" type="number" min="1" value="5">
+      <label for="trEmail">Email (optional, raises the free daily limit)</label><input id="trEmail" type="email" autocomplete="email">
+      <div class="acts"><button class="btn sm" id="trGo">Translate</button><button class="btn ghost sm" id="trStop" hidden>Stop</button></div>
+      <p id="trMsg" role="status"></p>
+      <div class="acts" id="trAct" hidden><button class="btn ghost sm" id="trCopy">Copy text</button><button class="btn ghost sm" id="trTxt">Download .txt</button><button class="btn ghost sm" id="trPrint">Print or save as PDF</button></div>
+      <div id="trOut"></div>
+    </div>
+  </main>
+
+  <aside class="side-r">
+    <h3>Your cases</h3>
+    <div id="cases"></div>
+    <div id="perks">
+      <p>Track your hearing dates and never miss a hearing.</p>
+      <div class="perk"><b>All your cases in one place</b><small>Add matters from any court.</small></div>
+      <div class="perk"><b>Status updates</b><small>Mark hearings tentative or confirmed.</small></div>
+      <div class="perk"><b>Daily summary</b><small>See what changed each day.</small></div>
+    </div>
+    <button class="btn" id="addCase" style="margin-top:14px">+ Add your first case</button>
+  </aside>
+</div>
+
+<dialog id="dlg">
+  <form id="caseForm" method="dialog">
+    <h3>Add a case</h3>
+    <label for="cTitle">Case title</label><input id="cTitle" required>
+    <label for="cCourt">Court</label><input id="cCourt">
+    <label for="cDate">Next hearing</label><input id="cDate" type="date">
+    <div style="display:flex;gap:10px"><button class="btn ghost" value="cancel" formnovalidate>Cancel</button><button class="btn" id="saveCase" value="ok">Save case</button></div>
+  </form>
+</dialog>
+
+<script>
+const $=s=>document.querySelector(s);
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function hash(s){if(window.crypto&&crypto.subtle){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}return btoa(s)}
+
+const TASKS=[
+ {id:'draft',t:'AI legal drafting',d:'Draft a document and see the research beside it.',i:'✦',f:1},
+ {id:'research',t:'AI legal research',d:'Ask a question and get sourced answers.',i:'⌕'},
+ {id:'translate',t:'Translate',d:'Upload a PDF and translate it page by page.',i:'⇄',f:1,n:1},
+ {id:'chat',t:'Chat with PDF',d:'Summarise a file or list its key dates.',i:'▭',f:1},
+ {id:'review',t:'Review your draft',d:'Upload a draft to tighten and correct it.',i:'✎',f:1},
+ {id:'upload',t:'Upload your draft',d:'Start from your own document and keep drafting.',i:'⇪',f:1},
+ {id:'memo',t:'Legal memo',d:'Prepare a memo with headings and citations.',i:'❐'},
+ {id:'args',t:'Generate arguments',d:'Describe the case or upload a file for arguments.',i:'⚖',f:1}
+];
+let user=null,data={sessions:[],cases:[]},mode='in',cur=null;
+
+function view(v){$('#loginView').hidden=v!=='login';$('#appView').hidden=v!=='app'}
+function setMode(m){mode=m;$('#tIn').setAttribute('aria-selected',m==='in');$('#tUp').setAttribute('aria-selected',m==='up');$('#nameRow').hidden=m==='in';$('#authBtn').textContent=m==='in'?'Log in':'Create account';$('#fPass').autocomplete=m==='in'?'current-password':'new-password';$('#err').textContent=''}
+$('#tIn').onclick=()=>setMode('in');$('#tUp').onclick=()=>setMode('up');
+
+$('#authForm').onsubmit=async e=>{
+  e.preventDefault();
+  const email=$('#fEmail').value.trim().toLowerCase(),pw=$('#fPass').value,name=$('#fName').value.trim(),err=$('#err');
+  if(!/^\S+@\S+\.\S+$/.test(email)){err.textContent='Enter a valid email address.';return}
+  if(pw.length<8){err.textContent='Use a password of at least 8 characters.';return}
+  const users=ls.get('bl_users')||{};
+  const h=await hash(pw);
+  if(mode==='up'){
+    if(!name){err.textContent='Enter your name.';return}
+    if(users[email]){err.textContent='That email already has an account. Log in instead.';return}
+    users[email]={name,h};ls.set('bl_users',users);
+  }else if(!users[email]||users[email].h!==h){err.textContent='Email or password is incorrect.';return}
+  ls.set('bl_session',email);enter(email,users[email].name);
+};
+
+function enter(email,name){
+  user={email,name};data=ls.get('bl_data_'+email)||{sessions:[],cases:[]};
+  $('#authForm').reset();$('#err').textContent='';
+  $('#hello').textContent='Welcome, '+name.split(' ')[0];
+  view('app');home();renderSess();renderCases();
+}
+const save=()=>ls.set('bl_data_'+user.email,data);
+
+$('#logout').onclick=()=>{ls.del('bl_session');user=null;setMode('in');view('login')};
+
+function home(){$('#home').hidden=false;$('#work').hidden=true;$('#trWork').hidden=true;cur=null}
+$('#navHome').onclick=home;$('#navNew').onclick=home;
+$('#cards').innerHTML=TASKS.map(t=>`<button class="task" data-id="${t.id}">${t.n?'<span class="new">NEW</span>':''}<b><span class="ic" aria-hidden="true">${t.i}</span>${t.t}</b><p>${t.d}</p></button>`).join('');
+$('#cards').onclick=e=>{const b=e.target.closest('.task');if(b)openTask(b.dataset.id)};
+
+function openTask(id,text){
+  cur=TASKS.find(t=>t.id===id);$('#trWork').hidden=true;
+  if(id==='translate'){$('#home').hidden=true;$('#work').hidden=true;$('#trWork').hidden=false;$('#trEmail').value=ls.get('bl_tr_email')||'';return}
+  $('#home').hidden=true;$('#work').hidden=false;$('#out').hidden=true;
+  $('#wTitle').textContent=cur.t;$('#wDesc').textContent=cur.d;
+  $('#wText').value=text||'';$('#fileRow').hidden=!cur.f;$('#wFile').value='';
+}
+$('#back').onclick=home;
+$('#run').onclick=()=>{
+  const text=$('#wText').value.trim(),file=$('#wFile').files[0];
+  if(!text&&!file){$('#out').hidden=false;$('#out').textContent='Add a description or a file first.';return}
+  data.sessions.unshift({id:cur.id,title:cur.t+': '+(text||file.name).slice(0,40),text,at:Date.now()});
+  data.sessions=data.sessions.slice(0,30);save();renderSess();
+  const o=$('#out');o.hidden=false;
+  o.innerHTML='<strong>Request saved.</strong><p style="margin-top:6px">No AI service is connected to this demo yet, so there is no generated result. Connect your own backend or API here to return drafts, research or summaries.</p>';
+};
+
+function renderSess(){
+  const q=$('#search').value.toLowerCase();
+  const l=data.sessions.map((s,i)=>({s,i})).filter(x=>x.s.title.toLowerCase().includes(q));
+  $('#sessList').innerHTML=l.length?l.map(x=>`<button class="nav" data-i="${x.i}">${esc(x.s.title)}</button>`).join(''):'<p style="font-size:.85rem;padding:6px 10px">No sessions yet.</p>';
+}
+$('#search').oninput=renderSess;
+$('#sessList').onclick=e=>{const b=e.target.closest('[data-i]');if(b){const s=data.sessions[b.dataset.i];openTask(s.id,s.text)}};
+
+function renderCases(){
+  $('#cases').innerHTML=data.cases.map(c=>`<div class="case"><b>${esc(c.title)}</b><small>${esc(c.court||'Court not set')}</small><small>${c.date?'Next hearing: '+esc(c.date):'No hearing date'}</small></div>`).join('');
+  $('#perks').hidden=data.cases.length>0;
+  $('#addCase').textContent=data.cases.length?'+ Add another case':'+ Add your first case';
+}
+$('#addCase').onclick=()=>{$('#caseForm').reset();$('#dlg').showModal()};
+$('#caseForm').onsubmit=()=>{
+  if($('#dlg').returnValue==='cancel'||!$('#cTitle').value.trim())return;
+  data.cases.push({title:$('#cTitle').value.trim(),court:$('#cCourt').value.trim(),date:$('#cDate').value});
+  save();renderCases();
+};
+$('#dlg').addEventListener('close',()=>{});
+$('#copyLink').onclick=async()=>{try{await navigator.clipboard.writeText(location.href.split('#')[0]);$('#copyLink').textContent='Copied'}catch(e){$('#copyLink').textContent='Copy failed'}};
+
+let pdfjsP=null,trAbort=false,trPages=[];
+function loadPdfjs(){
+  if(window.pdfjsLib)return Promise.resolve();
+  return pdfjsP||(pdfjsP=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';s.onload=()=>{pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';res()};s.onerror=()=>{pdfjsP=null;rej(new Error('Could not load the PDF reader. Check your connection.'))};document.head.appendChild(s)}));
+}
+async function pageText(pg){
+  const c=await pg.getTextContent();let y=null,s='';
+  for(const it of c.items){if(y!==null&&Math.abs(it.transform[5]-y)>2&&!s.endsWith(' '))s+=' ';s+=it.str;y=it.transform[5]}
+  return s.replace(/\s+/g,' ').trim();
+}
+function chunk(t,n=450){
+  const out=[];let cur='';
+  for(const p of t.split(/(?<=[.!?;:])\s+/)){
+    if(p.length>n){if(cur){out.push(cur);cur=''}for(let i=0;i<p.length;i+=n)out.push(p.slice(i,i+n));continue}
+    if((cur+' '+p).length>n){out.push(cur);cur=p}else cur=cur?cur+' '+p:p;
+  }
+  if(cur)out.push(cur);return out;
+}
+async function trans(text,email){
+  const u='https://api.mymemory.translated.net/get?q='+encodeURIComponent(text)+'&langpair=en|ta'+(email?'&de='+encodeURIComponent(email):'');
+  const r=await fetch(u);if(!r.ok)throw new Error('Translation service error ('+r.status+').');
+  const j=await r.json();
+  if(String(j.responseStatus)!=='200')throw new Error(j.responseDetails||'Translation limit reached. Try again tomorrow or add an email.');
+  return j.responseData.translatedText;
+}
+$('#trBack').onclick=home;
+$('#trStop').onclick=()=>{trAbort=true};
+$('#trGo').onclick=async()=>{
+  const f=$('#trFile').files[0],msg=$('#trMsg'),out=$('#trOut');
+  if(!f){msg.textContent='Choose a PDF first.';return}
+  trAbort=false;trPages=[];out.innerHTML='';$('#trAct').hidden=true;
+  const email=$('#trEmail').value.trim();ls.set('bl_tr_email',email);
+  $('#trGo').disabled=true;$('#trStop').hidden=false;
+  try{
+    msg.textContent='Reading the PDF…';
+    await loadPdfjs();
+    const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;
+    const max=Math.min(pdf.numPages,Math.max(1,+$('#trMax').value||5));
+    for(let n=1;n<=max&&!trAbort;n++){
+      msg.textContent='Translating page '+n+' of '+max+' (the PDF has '+pdf.numPages+' pages)…';
+      const en=await pageText(await pdf.getPage(n));
+      const box=document.createElement('div');box.className='pg';box.innerHTML='<h3>Page '+n+'</h3>';
+      const p=document.createElement('p');p.className='ta';box.appendChild(p);out.appendChild(box);
+      if(!en){p.textContent='No selectable text found on this page. Scanned pages need OCR, which this demo does not include.';continue}
+      let ta='';
+      for(const c of chunk(en)){if(trAbort)break;ta+=(ta?' ':'')+await trans(c,email);p.textContent=ta}
+      trPages.push({n,en,ta});
+    }
+    msg.textContent=trAbort?'Stopped.':'Done. Translated '+trPages.length+' page(s).';
+  }catch(e){
+    msg.textContent=(e instanceof TypeError?'Could not reach the translation service. Sandboxed previews block this, so try it on your own site. ':'')+e.message;
+  }
+  $('#trGo').disabled=false;$('#trStop').hidden=true;
+  if(trPages.length){
+    $('#trAct').hidden=false;
+    data.sessions.unshift({id:'translate',title:'Translate: '+f.name.slice(0,40),text:'',at:Date.now()});
+    data.sessions=data.sessions.slice(0,30);save();renderSess();
+  }
+};
+const trText=()=>trPages.map(p=>'Page '+p.n+'\n'+p.ta).join('\n\n');
+$('#trCopy').onclick=async()=>{try{await navigator.clipboard.writeText(trText());$('#trCopy').textContent='Copied'}catch(e){$('#trCopy').textContent='Copy failed'}};
+$('#trTxt').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+trText()],{type:'text/plain;charset=utf-8'}));a.download='translation-tamil.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$('#trPrint').onclick=()=>window.print();
+
+(function init(){
+  const s=ls.get('bl_session'),u=(ls.get('bl_users')||{})[s];
+  if(s&&u)enter(s,u.name);else{setMode('in');view('login')}
+})();
+</script>
+</body>
+</html>

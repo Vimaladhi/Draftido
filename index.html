@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brieflane – Legal AI for drafting and research</title>
+<meta name="claude:search" content="A recreated landing page layout for a fictional legal AI workspace called Brieflane. It has a hero with a product mockup, audience cards, feature sections, a comparison table, stats and an FAQ. Similar to a SaaS marketing page for legal drafting and research tools.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7fb;--surface:#fff;--ink:#14213a;--muted:#5a6579;--line:#dde2ee;--accent:#3a4bd1;--accent-ink:#fff;--soft:#e8ebfb;--bad:#b4443a;--good:#2b7a52;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1424;--surface:#161e33;--ink:#eef1fa;--muted:#9aa5bf;--line:#27314d;--accent:#8392ff;--accent-ink:#0e1424;--soft:#1d2744;--bad:#e8837a;--good:#6cc596}}
+:root[data-theme="dark"]{--bg:#0e1424;--surface:#161e33;--ink:#eef1fa;--muted:#9aa5bf;--line:#27314d;--accent:#8392ff;--accent-ink:#0e1424;--soft:#1d2744;--bad:#e8837a;--good:#6cc596}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.15;margin:0 0 .5em;letter-spacing:-.01em}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:clamp(1.6rem,3.5vw,2.4rem)}h3{font-size:1.25rem}
+p{margin:0 0 1em;color:var(--muted);max-width:62ch}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);padding:13px 24px;border-radius:8px;font-weight:600;text-decoration:none}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+header .wrap{display:flex;align-items:center;gap:24px;height:62px}
+.logo{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:1.3rem;text-decoration:none;margin-right:auto}
+nav{display:flex;gap:22px}nav a{text-decoration:none;color:var(--muted);font-size:.95rem}nav a:hover{color:var(--ink)}
+@media(max-width:720px){nav{display:none}}
+.hero{padding-top:64px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+.quote{font-style:italic;border-left:3px solid var(--accent);padding-left:14px;margin:28px 0 0;color:var(--muted)}
+.mock{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.mock-bar{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.mock-bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.mock-body{display:grid;grid-template-columns:1.4fr 1fr;min-height:260px}
+.mock-doc{padding:18px;border-right:1px solid var(--line)}
+.mock-doc b{display:block;height:10px;width:55%;background:var(--ink);border-radius:3px;margin-bottom:14px;opacity:.8}
+.mock-doc span,.mock-side span{display:block;height:7px;background:var(--line);border-radius:3px;margin-bottom:9px}
+.mock-side{padding:18px;background:var(--soft)}
+.mock-side em{display:block;font-style:normal;font-size:.75rem;font-weight:600;color:var(--accent);margin-bottom:12px}
+.press{padding:28px 0;border-block:1px solid var(--line)}
+.press .wrap{display:flex;flex-wrap:wrap;gap:16px 36px;align-items:center;justify-content:center}
+.press small{color:var(--muted);width:100%;text-align:center}
+.press span{font-family:"Source Serif 4",Georgia,serif;font-size:1.1rem;color:var(--muted);opacity:.8}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:32px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px}
+.card p{font-size:.95rem}.card a{color:var(--accent);font-weight:600;text-decoration:none}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;padding:36px 0;border-top:1px solid var(--line)}
+.feat:nth-child(even) .feat-art{order:-1}
+@media(max-width:860px){.feat{grid-template-columns:1fr;gap:20px}.feat:nth-child(even) .feat-art{order:0}}
+.feat ul{padding-left:1.1em;margin:0 0 1em;color:var(--muted)}.feat li{margin-bottom:.4em}
+.feat-art{background:var(--soft);border-radius:14px;min-height:200px;padding:22px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.feat-art span{display:block;height:9px;background:var(--surface);border-radius:4px;opacity:.9}
+.feat-art span:nth-child(3n){width:70%}.feat-art span:nth-child(3n+1){width:92%}
+.panel{background:var(--ink);color:var(--bg);border-radius:18px;padding:48px 32px}
+.panel h2,.panel h3{color:var(--bg)}.panel p{color:inherit;opacity:.8}
+.panel .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px;margin-top:28px}
+.panel ul{margin:0;padding-left:1.1em;opacity:.85}.panel li{margin-bottom:.5em}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
+@media(max-width:700px){.cmp{grid-template-columns:1fr}}
+.cmp ul{list-style:none;padding:0;margin:0}.cmp li{padding:9px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
+.cmp .no li::before{content:"✕  ";color:var(--bad);font-weight:700}.cmp .yes li::before{content:"✓  ";color:var(--good);font-weight:700}
+.cmp .yes{border-color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;text-align:center}
+.stats b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:3rem;color:var(--accent)}
+.stats p{margin:0 auto}
+details{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin-bottom:10px;padding:0 20px}
+summary{cursor:pointer;padding:16px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--accent);font-size:1.3rem;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin-bottom:18px}
+.cta{text-align:center}.cta p{margin-inline:auto}
+footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between}
+footer a{display:block;text-decoration:none;margin-bottom:6px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#top">Brieflane</a>
+  <nav><a href="#features">Features</a><a href="#research">Research</a><a href="#compare">Compare</a><a href="#faq">FAQ</a></nav>
+  <a class="btn" href="app.html">Log in / Sign up</a>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Your legal assistant for drafting and research</h1>
+    <p>A single workspace where lawyers and law students draft documents, research case law and review files in a fraction of the usual time.</p>
+    <a class="btn" href="app.html">Get started free</a>
+    <p class="quote">“Placeholder testimonial: a short line from a happy user goes here.”</p>
+    <p style="font-size:.9rem;margin-top:14px">Trusted by thousands of legal professionals (placeholder figure)</p>
+  </div>
+  <div class="mock" aria-hidden="true">
+    <div class="mock-bar"><i></i><i></i><i></i></div>
+    <div class="mock-body">
+      <div class="mock-doc"><b></b><span></span><span></span><span style="width:80%"></span><span></span><span style="width:60%"></span><span></span><span style="width:75%"></span></div>
+      <div class="mock-side"><em>Research panel</em><span></span><span style="width:70%"></span><span></span><span style="width:85%"></span></div>
+    </div>
+  </div>
+</div></section>
+
+<div class="press"><div class="wrap">
+  <small>As featured in (placeholder names)</small>
+  <span>Daily Courier</span><span>Law Weekly</span><span>Campus Review</span><span>TechLedger</span><span>The Brief</span>
+</div></div>
+
+<section><div class="wrap">
+  <h2>Built for the way you practise</h2>
+  <p>Pick the path that matches your role.</p>
+  <div class="grid4">
+    <div class="card"><h3>Law students</h3><p>Prepare memos, research case law and ask questions of long PDFs.</p><a href="app.html">Learn more</a></div>
+    <div class="card"><h3>Young lawyers</h3><p>Build drafts, chronologies and research notes without starting from a blank page.</p><a href="app.html">Learn more</a></div>
+    <div class="card"><h3>Experienced lawyers</h3><p>Delegate first drafts and keep your attention on strategy and clients.</p><a href="app.html">Learn more</a></div>
+    <div class="card"><h3>Firms and teams</h3><p>Share workflows, keep formats consistent and cut review time across the team.</p><a href="app.html">Learn more</a></div>
+  </div>
+</div></section>
+
+<section id="features" style="padding-top:0"><div class="wrap">
+  <h2>Features for drafting and research</h2>
+  <div class="feat"><div><h3>Document drafting</h3>
+    <ul><li>Describe the document or upload a reference file.</li><li>Add facts, change the tone, insert clauses.</li><li>Edit in the built-in editor and export to Word or PDF.</li></ul><a class="btn ghost" href="app.html">Learn more</a></div>
+    <div class="feat-art" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div></div>
+  <div class="feat"><div><h3>Legal memos</h3>
+    <ul><li>Enter a topic and get a structured memo with headings.</li><li>Sources and judgments are linked for checking.</li><li>Keep editing and researching in one place.</li></ul><a class="btn ghost" href="app.html">Learn more</a></div>
+    <div class="feat-art" aria-hidden="true"><span></span><span></span><span></span><span></span></div></div>
+  <div class="feat"><div><h3>Draft review</h3>
+    <ul><li>Upload your own draft.</li><li>Tighten the language, fix grammar or make it more concise.</li><li>Every change is tracked so you stay in control.</li></ul><a class="btn ghost" href="app.html">Learn more</a></div>
+    <div class="feat-art" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div></div>
+  <div class="feat"><div><h3>Research with sources</h3>
+    <ul><li>Ask a question in plain language.</li><li>Open every cited judgment to verify it yourself.</li><li>Find similar cases and related provisions.</li></ul><a class="btn ghost" href="app.html">Learn more</a></div>
+    <div class="feat-art" aria-hidden="true"><span></span><span></span><span></span><span></span></div></div>
+  <div class="feat"><div><h3>Chat with PDF</h3>
+    <ul><li>Upload long files and ask questions about them.</li><li>Generate summaries and lists of dates.</li><li>Files are removed after a set period for privacy.</li></ul><a class="btn ghost" href="app.html">Learn more</a></div>
+    <div class="feat-art" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div></div>
+  <div class="feat"><div><h3>Argument builder</h3>
+    <ul><li>Paste the facts or upload the file.</li><li>Get arguments and counter-arguments to test your position.</li></ul><a class="btn" href="app.html">Try it free</a></div>
+    <div class="feat-art" aria-hidden="true"><span></span><span></span><span></span></div></div>
+</div></section>
+
+<section id="research" style="padding-top:0"><div class="wrap"><div class="panel">
+  <h2>The research panel</h2>
+  <p>Stays beside your draft so you can search, read judgments and save notes without switching tabs.</p>
+  <div class="cols">
+    <div><h3>AI tools tab</h3><ul><li>Cases that support your side</li><li>Cases that cut against it</li><li>Draft arguments from prevailing law</li><li>A neutral evaluation of the matter</li></ul></div>
+    <div><h3>Research tab</h3><ul><li>Overview with citations</li><li>Relevant provisions</li><li>Landmark and similar judgments</li><li>Suggested follow-up questions</li></ul></div>
+  </div>
+</div></div></section>
+
+<section id="compare" style="padding-bottom:0"><div class="wrap">
+  <h2>Brieflane vs a general chatbot</h2>
+  <p>Illustrative comparison for layout purposes. Replace with your own verified claims.</p>
+  <div class="cmp">
+    <div class="card no"><h3>General chatbot</h3><ul><li>Not tuned for legal formats</li><li>Cannot browse case law in-app</li><li>No research panel beside the draft</li><li>No tracked-change review</li></ul></div>
+    <div class="card yes"><h3>Brieflane</h3><ul><li>Drafts in the right legal format</li><li>Reads cited judgments in-app</li><li>Research panel while you write</li><li>Review with tracked changes</li></ul></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 style="text-align:center">Results users report</h2>
+  <div class="stats">
+    <div><b>70%</b><p>less time spent on review (placeholder)</p></div>
+    <div><b>90%</b><p>lower drafting cost (placeholder)</p></div>
+    <div><b>24/7</b><p>always-on assistance</p></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap grid4">
+  <div><h3>Who we are</h3><p>A small team of lawyers and engineers building tools for legal work.</p></div>
+  <div><h3>Who it's for</h3><p>Lawyers, law students and in-house teams.</p></div>
+  <div><h3>Why now</h3><p>Routine legal tasks no longer need to take hours.</p></div>
+  <div><h3>Security</h3><p>Your files stay private and are never used to train models.</p></div>
+</div></section>
+
+<section id="faq" style="padding-top:0"><div class="wrap">
+  <h2>Frequently asked questions</h2>
+  <details><summary>What is Brieflane?</summary><p>A placeholder product: an AI workspace for legal drafting, research and document review.</p></details>
+  <details><summary>Which documents can I draft?</summary><p>Describe what you need or upload a reference file, then edit the result in the editor and export it.</p></details>
+  <details><summary>Can I do legal research here?</summary><p>Yes. Ask in plain language and open each cited source to check it.</p></details>
+  <details><summary>Is my data private?</summary><p>Replace this answer with your own security and retention policy.</p></details>
+  <details><summary>How accurate is it?</summary><p>No AI is perfect, so always verify citations before relying on them.</p></details>
+</div></section>
+
+<section id="start" class="cta" style="padding-top:0"><div class="wrap">
+  <h2>Less overwork, more practice</h2>
+  <p>Built by people who know the late nights and the deadlines.</p>
+  <a class="btn" href="app.html">Get started free</a>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div><strong style="color:var(--ink)">Brieflane</strong><p style="margin:.4em 0 0">Legal tasks, done faster.</p></div>
+  <div><a href="#features">Features</a><a href="#faq">FAQ</a><a href="#top">Blog</a></div>
+  <div><a href="#top">Terms</a><a href="#top">Privacy</a><a href="#top">Support</a></div>
+  <div>© Your Company Name. All rights reserved.</div>
+</div></footer>
+</body>
+</html>
